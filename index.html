@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith — Support & Help Center</title>
+    <meta name="description" content="Zenith iOS App Support Center. Guides for Apple Health setup, Strain & Recovery calculations, Biological Age, data deletion, and FAQs.">
+    <link rel="icon" type="image/png" href="assets/app-icon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <img src="assets/app-icon.png" alt="Zenith Logo" class="brand-icon">
+                <div class="brand-text">
+                    <span class="brand-name">Zenith</span>
+                    <span class="brand-subtitle">Health & Wellness</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="#" class="nav-link active">Support Center</a>
+                <a href="https://tanveersinghd.github.io/Zenith-privacy/" class="nav-link">Privacy Policy</a>
+                <a href="#contact" class="nav-link btn-nav">Contact Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Search Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-app-header">
+                <img src="assets/app-icon.png" alt="Zenith App Icon" class="hero-app-icon">
+                <div class="hero-text-block">
+                    <div class="badge-pill">
+                        <span class="badge-dot"></span> Zenith Help Center &bull; iOS 17+
+                    </div>
+                    <h1>How can we help you today?</h1>
+                    <p class="hero-lead">Find solutions for Apple Health permissions, wellness scores, biological age models, and app configuration.</p>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <div class="search-box-large">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="faqSearch" placeholder="Search articles, e.g. 'Apple Health permissions', 'Biological Age', 'Strain'..." onkeyup="filterFAQ()">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Help Topics Grid -->
+    <section class="topics-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Browse Support Topics</h2>
+                <p>Select a topic area to jump directly to detailed instructions and answers.</p>
+            </div>
+
+            <div class="topics-grid">
+                <div class="topic-card" onclick="filterCategory('setup')">
+                    <div class="topic-icon icon-teal">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <h3>Apple Health Setup</h3>
+                    <p>Granting HealthKit read permissions, enabling background sync, and troubleshooting missing metrics.</p>
+                    <span class="topic-link">View Setup Guides &rarr;</span>
+                </div>
+
+                <div class="topic-card" onclick="filterCategory('scores')">
+                    <div class="topic-icon icon-amber">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h3>Scores & Calculations</h3>
+                    <p>Understanding Daily Strain, Recovery %, Sleep Performance, Energy, and Stress monitoring algorithms.</p>
+                    <span class="topic-link">Learn Score Metrics &rarr;</span>
+                </div>
+
+                <div class="topic-card" onclick="filterCategory('biology')">
+                    <div class="topic-icon icon-indigo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31L4.5 18.5A2 2 0 0 0 6.23 21h11.54a2 2 0 0 0 1.73-2.5L14 9.31V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/></svg>
+                    </div>
+                    <h3>Biological Age & Bloods</h3>
+                    <p>Entering lab blood test markers, understanding biological age estimations, and adjusting parameters.</p>
+                    <span class="topic-link">Explore Bio-Age Guide &rarr;</span>
+                </div>
+
+                <div class="topic-card" onclick="filterCategory('privacy')">
+                    <div class="topic-icon icon-coral">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <h3>Data & Danger Zone</h3>
+                    <p>On-device privacy guarantees, resetting local app data, and revoking Health access.</p>
+                    <span class="topic-link">Privacy & Reset Info &rarr;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordions Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-header">
+                <h2>Frequently Asked Questions</h2>
+                <div class="category-pills">
+                    <button class="pill-btn active" onclick="filterCategory('all', this)">All Questions</button>
+                    <button class="pill-btn" onclick="filterCategory('setup', this)">Apple Health</button>
+                    <button class="pill-btn" onclick="filterCategory('scores', this)">Scores & Metrics</button>
+                    <button class="pill-btn" onclick="filterCategory('biology', this)">Biological Age</button>
+                    <button class="pill-btn" onclick="filterCategory('privacy', this)">Privacy & Reset</button>
+                </div>
+            </div>
+
+            <div class="faq-accordion" id="faqAccordion">
+                
+                <!-- Q1 -->
+                <div class="faq-item" data-category="setup">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I grant or change Apple Health permissions for Zenith?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Zenith relies on standard Apple Health permissions. During initial setup, Zenith requests read-only access to categories such as Heart Rate, HRV, Sleep, Steps, Active Energy, Cardio Fitness, and Resting Heart Rate.</p>
+                        <p>If you missed granting permission or want to update access later:</p>
+                        <ol class="step-list">
+                            <li>Open the <strong>Settings</strong> app on your iPhone.</li>
+                            <li>Scroll down and tap <strong>Health</strong> &rarr; <strong>Data Access & Devices</strong>.</li>
+                            <li>Tap <strong>Zenith</strong> from the list.</li>
+                            <li>Toggle on individual health categories or tap <strong>Turn On All</strong>.</li>
+                        </ol>
+                        <div class="callout callout-info">
+                            <p><strong>Note:</strong> Zenith only reads Apple Health data. It never writes to or alters your Apple Health records.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="faq-item" data-category="scores">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why is my Daily Strain or Recovery score showing incomplete or zero?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Daily Strain and Recovery scores require adequate heart-rate and workout telemetry from your Apple Watch or supported wearable.</p>
+                        <ul class="bullet-list">
+                            <li><strong>Recovery Score:</strong> Calculated each morning based on your overnight Resting Heart Rate (RHR), Heart Rate Variability (HRV), and Sleep duration. If overnight sleep or HRV data was not recorded by Apple Health, Recovery may show as pending.</li>
+                            <li><strong>Strain Score:</strong> Accumulates continuously throughout the day based on heart rate zones and active workout energy. If you haven't recorded workouts or heart rate readings today, your Strain score will remain low.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="faq-item" data-category="privacy">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Where is my health data stored? Do you operate external servers?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>100% On-Device:</strong> Zenith does not have developer servers, cloud databases, or remote accounts. All computations take place locally on your iPhone.</p>
+                        <p>Your Health records stay inside Apple Health, while Zenith-specific settings and blood test entries are stored inside your iPhone's protected local app container utilizing iOS hardware encryption.</p>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="faq-item" data-category="biology">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How is Biological Age calculated in Zenith?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Zenith estimates Biological Age by analyzing physiological markers from Apple Health (such as VO2 Max, Resting Heart Rate, HRV, Body Fat %, and Sleep consistency) combined with optional clinical blood test parameters (such as Lipid profile, Glucose, hs-CRP, and HbA1c).</p>
+                        <p>Our algorithms evaluate these biological metrics against validated epidemiological baseline distributions to calculate your physiological age gap compared to chronological age.</p>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="faq-item" data-category="biology">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I enter blood test results, and are they kept private?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>To enter lab results:</p>
+                        <ol class="step-list">
+                            <li>Open Zenith and navigate to the <strong>Biology</strong> tab.</li>
+                            <li>Tap <strong>Add Lab Result</strong> or select a specific biomarker (e.g., Total Cholesterol, Fasting Blood Glucose).</li>
+                            <li>Enter the value and test date from your lab report.</li>
+                        </ol>
+                        <p>Blood test data is completely optional and is saved exclusively in Zenith's local encrypted storage on your iPhone. It is never uploaded to any remote server or third party.</p>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="faq-item" data-category="privacy">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I delete all Zenith data from my iPhone?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Zenith includes full data control features in the app settings:</p>
+                        <ol class="step-list">
+                            <li>Open Zenith and tap <strong>Settings</strong> (gear icon).</li>
+                            <li>Scroll to the bottom section labeled <strong>Danger Zone</strong>.</li>
+                            <li>Tap <strong>Delete All Zenith Data</strong> and confirm.</li>
+                        </ol>
+                        <p>This permanently erases all local Zenith settings, Biological Age history, and blood test records. Note: This action does not delete original records from Apple Health.</p>
+                    </div>
+                </div>
+
+                <!-- Q7 -->
+                <div class="faq-item" data-category="scores">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is Zenith a medical diagnostic tool or advice?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>No.</strong> Zenith is a personal wellness application designed strictly for general health awareness and lifestyle tracking. Outputs such as Strain, Recovery, and Biological Age are informational estimates.</p>
+                        <p>Zenith is not intended to diagnose, treat, cure, or prevent any medical condition or disease. Always consult a qualified medical professional for health concerns.</p>
+                    </div>
+                </div>
+
+                <!-- Q8 -->
+                <div class="faq-item" data-category="setup">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why does my Sleep or HRV data differ from other apps?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Zenith reads sample data directly recorded in Apple Health by your Apple Watch or connected health accessories. Differences between apps can occur due to:</p>
+                        <ul class="bullet-list">
+                            <li>Different sleep window calculation methods (e.g. In Bed vs. Asleep stages).</li>
+                            <li>Baseline window periods (Zenith uses a weighted 14-day rolling baseline for HRV and Resting Heart Rate).</li>
+                            <li>Data source prioritization in Apple Health settings.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Direct Support Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-card">
+                <div class="contact-header">
+                    <div class="topic-icon icon-indigo">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <div>
+                        <h2>Still need help? Reach out directly</h2>
+                        <p>Our developer support team is ready to answer questions, resolve technical issues, or hear your feedback.</p>
+                    </div>
+                </div>
+
+                <div class="contact-details">
+                    <div class="contact-info-box">
+                        <div class="info-row">
+                            <span class="info-label">Support Email:</span>
+                            <a href="mailto:support.contact.ustoday@gmail.com" class="info-value">support.contact.ustoday@gmail.com</a>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Response Time:</span>
+                            <span class="info-value">Within 24 hours</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Supported OS:</span>
+                            <span class="info-value">iOS 17.0+ (iPhone & Apple Watch)</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-action">
+                        <a href="mailto:support.contact.ustoday@gmail.com?subject=Zenith%20iOS%20Support%20Request" class="btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            Email Support
+                        </a>
+                        <p class="contact-subtext">Please include your iOS version and device model for faster troubleshooting.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <img src="assets/app-icon.png" alt="Zenith Icon" class="footer-icon">
+                <div>
+                    <div class="footer-title">Zenith Health</div>
+                    <div class="footer-copy">&copy; 2026 Zenith. All rights reserved. On-device iOS Health & Wellness.</div>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="#">Support Center</a>
+                <a href="https://tanveersinghd.github.io/Zenith-privacy/">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle FAQ Accordion
+        function toggleFAQ(button) {
+            const item = button.parentElement;
+            const isOpen = item.classList.contains('open');
+            
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        }
+
+        // Filter by Category
+        function filterCategory(category, buttonEl) {
+            if (buttonEl) {
+                document.querySelectorAll('.pill-btn').forEach(btn => btn.classList.remove('active'));
+                buttonEl.classList.add('active');
+            }
+
+            const items = document.querySelectorAll('.faq-item');
+            items.forEach(item => {
+                const cat = item.getAttribute('data-category');
+                if (category === 'all' || cat === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Scroll down to FAQ section smoothly if clicked from topic cards
+            if (!buttonEl) {
+                document.querySelector('.faq-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Live Search Filter
+        function filterFAQ() {
+            const query = document.getElementById('faqSearch').value.toLowerCase();
+            const items = document.querySelectorAll('.faq-item');
+
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
